@@ -1,0 +1,70 @@
+# Default experiment configuration for glioma-multimodal-mil
+project_name: glioma-multimodal-mil
+seed: 42
+seeds: [42, 123, 456, 789, 2026]
+
+data:
+  data_dir: data
+  embeddings_dir: data/embeddings
+  processed_dir: data/processed
+  metadata_csv: data/processed/cohort_metadata.csv
+  rna_parquet: data/processed/rna_features.csv
+  hf_repo_id: GarvS2007/UNI2H
+  hf_fallback_repo_id: W8Yi/tcga-wsi-uni2h-features
+  cbioportal_study_id: lgggbm_tcga_pub
+  projects: ["TCGA-GBM", "TCGA-LGG"]
+  # 3 WHO CNS5 molecular classes:
+  # 0: IDH-wildtype
+  # 1: IDH-mutant non-codel (Astrocytoma, IDH-mutant)
+  # 2: IDH-mutant 1p/19q-codel (Oligodendroglioma, IDH-mutant and 1p/19q-codeleted)
+  num_classes: 3
+  class_names:
+    - IDH-wt
+    - IDH-mut non-codel
+    - IDH-mut codel
+  # Subsample cap per slide during training for speed & regularization (null = use all tiles at eval)
+  max_tiles_train: 1024
+  max_tiles_eval: null
+  # Clean clinical covariates (no histological grade / subtype leakage)
+  clinical_num_cols:
+    - age_at_diagnosis
+    - kps
+  clinical_cat_cols:
+    - sex
+  # Compact RNA-seq gene panel selected strictly on training hospitals (top-K variance)
+  rna_top_k_genes: 128
+
+splits:
+  train_ratio: 0.65
+  val_ratio: 0.15
+  test_ratio: 0.20
+  min_tss_patients: 1
+  split_seed: 42
+  split_file: data/processed/tss_splits.csv
+
+model:
+  embedding_dim: 1536
+  abmil_hidden_dim: 256
+  abmil_attention_dim: 128
+  abmil_dropout: 0.25
+  tabular_hidden_dim: 64
+  tabular_out_dim: 64
+  tabular_dropout: 0.25
+  fusion_hidden_dim: 128
+  fusion_dropout: 0.25
+
+training:
+  epochs: 40
+  patience: 10
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-3
+  grad_clip: 1.0
+  class_weighted_loss: true
+  device: auto
+
+evaluation:
+  n_bins_ece: 15
+  conformal_alphas: [0.05, 0.10, 0.15, 0.20]
+  results_dir: results
+  figures_dir: figures

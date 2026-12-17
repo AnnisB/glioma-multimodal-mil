@@ -1,0 +1,78 @@
+[
+  {
+    "key": "ex0",
+    "role": "class_0_confident",
+    "slide_id": "TCGA-HT-A4DS-01Z-00-DX1",
+    "patient_id": "TCGA-HT-A4DS",
+    "tss_code": "HT",
+    "true_label": 0,
+    "n_tiles": 4000,
+    "has_coords": true,
+    "prob_0": 0.9764417309835633,
+    "prob_1": 0.013939228772728093,
+    "prob_2": 0.009619040243708512,
+    "slide_raw_probs": [
+      0.9998257756233215,
+      0.00011983636068180203,
+      5.4481592087540776e-05
+    ],
+    "attn_entropy": 0.9718733995898312
+  },
+  {
+    "key": "ex1",
+    "role": "class_1_confident",
+    "slide_id": "TCGA-HT-7475-01Z-00-DX1",
+    "patient_id": "TCGA-HT-7475",
+    "tss_code": "HT",
+    "true_label": 1,
+    "n_tiles": 4000,
+    "has_coords": true,
+    "prob_0": 0.010353634167019087,
+    "prob_1": 0.9795043577336867,
+    "prob_2": 0.010142008099294119,
+    "slide_raw_probs": [
+      6.328430026769638e-05,
+      0.9998761415481567,
+      6.0567286709556356e-05
+    ],
+    "attn_entropy": 0.9880705881869843
+  },
+  {
+    "key": "ex2",
+    "role": "class_2_confident",
+    "slide_id": "TCGA-EZ-7264-01Z-00-DX1",
+    "patient_id": "TCGA-EZ-7264",
+    "tss_code": "EZ",
+    "true_label": 2,
+    "n_tiles": 4000,
+    "has_coords": true,
+    "prob_0": 0.007653800950485896,
+    "prob_1": 0.0160697118633526,
+    "prob_2": 0.9762764871861614,
+    "slide_raw_probs": [
+      3.353427746333182e-05,
+      0.00016217732627410442,
+      0.9998043179512024
+    ],
+    "attn_entropy": 0.9826271802292242
+  },
+  {
+    "key": "ex3",
+    "role": "ambiguous_low_conf",
+    "slide_id": "TCGA-HT-7695-01Z-00-DX1",
+    "patient_id": "TCGA-HT-7695",
+    "tss_code": "HT",
+    "true_label": 2,
+    "n_tiles": 1945,
+    "has_coords": true,
+    "prob_0": 0.29747846381053533,
+    "prob_1": 0.3438177566925063,
+    "prob_2": 0.3587037794969583,
+    "slide_raw_probs": [
+      0.2598367929458618,
+      0.3534272015094757,
+      0.38673603534698486
+    ],
+    "attn_entropy": 0.9476229428826547
+  }
+]

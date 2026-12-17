@@ -1,0 +1,76 @@
+[
+  {
+    "split": "train",
+    "n_hospitals": 26,
+    "n_patients": 364,
+    "n_slides": 364,
+    "class_counts": {
+      "0": 114,
+      "1": 148,
+      "2": 102
+    },
+    "tss_codes": [
+      "06",
+      "08",
+      "12",
+      "15",
+      "19",
+      "26",
+      "27",
+      "CS",
+      "DB",
+      "DH",
+      "E1",
+      "FG",
+      "FN",
+      "HW",
+      "IK",
+      "KT",
+      "P5",
+      "QH",
+      "RY",
+      "S9",
+      "TM",
+      "TQ",
+      "VM",
+      "VV",
+      "WH",
+      "WY"
+    ]
+  },
+  {
+    "split": "val",
+    "n_hospitals": 3,
+    "n_patients": 87,
+    "n_slides": 87,
+    "class_counts": {
+      "0": 26,
+      "1": 37,
+      "2": 24
+    },
+    "tss_codes": [
+      "02",
+      "DU",
+      "R8"
+    ]
+  },
+  {
+    "split": "test",
+    "n_hospitals": 6,
+    "n_patients": 117,
+    "n_slides": 117,
+    "class_counts": {
+      "0": 34,
+      "1": 52,
+      "2": 31
+    },
+    "tss_codes": [
+      "14",
+      "41",
+      "EZ",
+      "F6",
+      "HT",
+      "W9"
+    ]
+  }
+]
